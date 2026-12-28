@@ -3,33 +3,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أذكاري</title>
 <meta name="claude:search" content="بركة القرآن: تطبيق أذكار الصباح والمساء بعدّاد، مع القرآن الكريم كاملاً وأوقات الصلاة حسب المدينة. Arabic adhkar, full Quran and prayer times app.">
-<meta name="theme-color" content="#0f5c6e">
+<meta name="theme-color" content="#091827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="بركة القرآن">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f4;--card:#fff;--ink:#12303a;--soft:#547079;--main:#0f5c6e;--gold:#a97b1f;--line:#d3e0e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d24;--card:#132b34;--ink:#e6f0f1;--soft:#93adb4;--main:#62b6c4;--gold:#dcb45a;--line:#24424d;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0c1d24;--card:#132b34;--ink:#e6f0f1;--soft:#93adb4;--main:#62b6c4;--gold:#dcb45a;--line:#24424d;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif}
-main{max-width:560px;margin:auto;padding:16px 16px 90px}
-h1{color:var(--main);margin:4px 0 14px;font-size:1.6rem}
-.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;color:inherit;font:inherit;text-align:center}
-.q{font-family:'Amiri Quran',serif;font-size:1.35rem;line-height:2.4}
+:root{--bg:#071421;--surface:#0b1c2c;--card:#102538;--ink:#f4efe3;--soft:#aab8c2;--main:#e0bd72;--gold:#e0bd72;--line:rgba(224,189,114,.2);--shadow:0 10px 26px rgba(0,0,0,.22);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#18344a 0,var(--bg) 56%);color:var(--ink);font-family:'Noto Naskh Arabic',serif}
+main{max-width:560px;margin:auto;padding:12px 16px 112px}
+h1{color:var(--gold);margin:4px 0 16px;font-size:1.65rem;font-weight:700}
+.brand{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:22px 16px 18px;color:var(--gold)}
+.brand::before{content:"";position:absolute;z-index:-1;inset:0 0 2px;opacity:.16;background:repeating-conic-gradient(from 22.5deg at 50% 50%,transparent 0deg 20deg,rgba(224,189,114,.55) 21deg 22deg,transparent 23deg 45deg);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent)}
+.brand::after{content:"";position:absolute;bottom:5px;left:calc(50% - 30px);width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.brand-title{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:1.65rem;letter-spacing:.02em;text-shadow:0 2px 18px rgba(224,189,114,.16)}
+.card{display:block;width:100%;background:linear-gradient(145deg,rgba(19,45,65,.97),rgba(11,30,46,.98));border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;color:inherit;font:inherit;text-align:center;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.q{font-family:'Amiri Quran',serif;font-size:1.4rem;line-height:2.4;color:#f7f0e2}
 button{font-family:inherit;cursor:pointer}
-.n{color:var(--gold);font-weight:700;margin-top:8px}.done{opacity:.45}
-.seg{display:flex;gap:8px;margin-bottom:12px}.seg button,nav button{flex:1;font-size:.85rem!important;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:10px;font-size:1rem}
-.on{background:var(--main)!important;color:var(--bg)!important}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;background:var(--bg);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
-select{width:100%;padding:10px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-.row{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);font-size:1.15rem}
+button:active{transform:scale(.975)}
+.card:active{box-shadow:0 4px 12px rgba(0,0,0,.28);border-color:rgba(224,189,114,.48)}
+.n{color:var(--gold);font-weight:700;margin-top:8px}.done{opacity:.48}
+.seg{display:flex;gap:8px;margin-bottom:12px}.seg button{flex:1;padding:10px;border:1px solid var(--line);background:var(--surface);color:var(--soft);border-radius:13px;font:inherit}
+.on{background:var(--gold)!important;color:#17202a!important;border-color:var(--gold)!important}
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;gap:5px;background:rgba(7,20,33,.94);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.24);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(16px)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:7px 3px;border:1px solid transparent;border-radius:15px;background:transparent;color:var(--soft);font:600 .77rem 'Noto Naskh Arabic',serif;transition:color .16s ease,background .16s ease,transform .16s ease}
+nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:rgba(224,189,114,.14)!important;color:var(--gold)!important;border-color:rgba(224,189,114,.22)!important}
+select{width:100%;padding:11px 13px;margin-bottom:10px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.row{display:flex;justify-content:space-between;padding:14px 8px;border-bottom:1px solid var(--line);font-size:1.1rem}
 .next{color:var(--gold);font-weight:700}
+.tasbih-counter{width:min(72vw,260px);height:min(72vw,260px);min-height:220px;margin:22px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border-radius:50%;border:2px solid rgba(224,189,114,.65);background:radial-gradient(circle at 35% 28%,#1b3a50,#0b1e30 68%);box-shadow:inset 0 0 0 8px rgba(224,189,114,.045),inset 0 0 34px rgba(0,0,0,.28),0 0 30px rgba(224,189,114,.11)}
+.tasbih-counter .q{font-size:1.1rem;line-height:1.7;color:var(--gold)}
+.tasbih-counter .n{font-size:3.6rem!important;line-height:1}
+audio.card{padding:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
-<header style="text-align:center;padding-top:14px;color:var(--gold);font-family:'Amiri Quran',serif;font-size:1.5rem">بركة القرآن</header>
+<header class="brand"><div class="brand-title">بركة القرآن</div></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <script>
@@ -104,7 +118,8 @@ else el('p','','لا تتوفر تلاوة هذه السورة للقارئ ال
 function draw(){
 const today=new Date().toDateString();if(day!==today){day=today;const s=get('counts',{});counts=s.day===today?s.c:{}}
 app.textContent='';nav.textContent='';
-['الأذكار','القرآن','الصلاة','التسبيح','المزيد'].forEach((t,i)=>{const x=document.createElement('button');x.textContent=t;if(i===tab)x.className='on';x.onclick=()=>{tab=i;sura=null;draw();scrollTo(0,0)};nav.append(x)});
+const navIcons=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="5"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5c2.7-.8 5-.3 7 1.2v14c-2-1.5-4.3-2-7-1.2zM19 4.5c-2.7-.8-5-.3-7 1.2v14c2-1.5 4.3-2 7-1.2z"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2M4 4l2 2m12 12 2 2"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 6v12M6 12h12"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>'];
+['الأذكار','القرآن','الصلاة','التسبيح','المزيد'].forEach((t,i)=>{const x=document.createElement('button');x.setAttribute('aria-label',t);x.innerHTML=navIcons[i]+'<span>'+t+'</span>';if(i===tab)x.className='on';x.onclick=()=>{tab=i;sura=null;draw();scrollTo(0,0)};nav.append(x)});
 if(tab===0){
 el('h1','',morning?'أذكار الصباح':'أذكار المساء');
 seg([['الصباح',morning,()=>{morning=true;draw()}],['المساء',!morning,()=>{morning=false;draw()}]]);
@@ -128,8 +143,8 @@ const names=['سبحان الله','الحمد لله','لا إله إلا ال�
 const t=get('tasbih',{p:0,n:0,all:0}),save=()=>{set('tasbih',t);draw()};
 el('h1','','التسبيح');
 const s=el('select');s.setAttribute('aria-label','الذكر');names.forEach((x,i)=>s.add(new Option(x,i,false,i===t.p)));s.onchange=()=>{t.p=+s.value;t.n=0;save()};
-const big=el('button','card',null,()=>{t.n++;t.all++;try{navigator.vibrate(t.n%33?20:200)}catch(e){}save()});
-big.innerHTML='<div class="q"></div><div class="n" style="font-size:4rem"></div>';big.firstChild.textContent=names[t.p];big.lastChild.textContent=t.n;big.style.padding='40px 16px';
+const big=el('button','card tasbih-counter',null,()=>{t.n++;t.all++;try{navigator.vibrate(t.n%33?20:200)}catch(e){}save()});
+big.innerHTML='<div class="q"></div><div class="n"></div>';big.firstChild.textContent=names[t.p];big.lastChild.textContent=t.n;
 el('p','','المجموع: '+t.all);
 el('button','card','تصفير العدّاد',()=>{t.n=0;save()})}
 else if(tab===4){

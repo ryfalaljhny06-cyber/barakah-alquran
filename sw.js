@@ -1,4 +1,4 @@
-const CACHE_NAME = 'barakah-quran-v1';
+const CACHE_NAME = 'barakah-quran-v2';
 const APP_SHELL = [
   './',
   './index.html',
