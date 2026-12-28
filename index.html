@@ -71,6 +71,36 @@ const isha=method==='u'?set_+(ram?2:1.5):noon+T(method==='e'?17.5:17);
 const base=Date.UTC(p.year,p.month-1,p.day)-off*36e5;
 return{base,now:p.hour+p.minute/60,list:[['الفجر',noon-T(fa)],['الشروق',noon-T(.833)],['الظهر',noon],['العصر',noon+T(-asr)],['المغرب',set_],['العشاء',isha]]}}
 const fmt=h=>{const m=Math.round(fix24(h)*60)%1440;return((Math.floor(m/60)+11)%12+1)+':'+String(m%60).padStart(2,'0')+(m<720?' ص':' م')},fix24=h=>(h+24)%24;
+const RECITERS_API='https://www.mp3quran.net/api/v3/reciters?language=ar';
+const ADHAN_URL='https://www.islamcan.com/audio/adhan/azan1.mp3';
+let reciters=[],recitersLoading=false,recitersError='';
+let autoAdhan=get('autoAdhan',true);
+const adhanAudio=new Audio(ADHAN_URL);adhanAudio.preload='none';
+function ensureReciters(){
+if(recitersLoading||reciters.length||recitersError)return;
+recitersLoading=true;
+fetch(RECITERS_API).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
+const list=(data.reciters||[]).flatMap(r=>(r.moshaf||[]).filter(m=>m.server).map(m=>({name:r.name+' — '+m.name,id:String(r.id)+':'+String(m.id),server:m.server.replace(/\/?$/,'/'),surahs:m.surah_list||''})));
+if(!list.length)throw Error('No reciters returned');
+reciters=list;
+}).catch(e=>{console.error('تعذر تحميل قائمة القراء من mp3quran.net',e);recitersError='تعذر تحميل قائمة القراء. تحقق من الاتصال ثم أعد المحاولة.'}).finally(()=>{recitersLoading=false;if(tab===1)draw()})
+}
+function reciterControls(surah){
+el('p','','اختر القارئ من mp3quran.net');
+if(recitersLoading)el('p','','جارٍ تحميل القراء…');
+else if(recitersError)el('button','card',recitersError+' اضغط لإعادة المحاولة',()=>{recitersError='';ensureReciters();draw()});
+if(!reciters.length){ensureReciters();return}
+const saved=get('qReciter',reciters[0].id),selected=reciters.find(x=>x.id===saved)||reciters[0];
+const s=document.createElement('select');s.setAttribute('aria-label','القارئ');reciters.forEach(x=>s.add(new Option(x.name,x.id,false,x.id===selected.id)));
+s.onchange=()=>{set('qReciter',s.value);draw()};
+app.append(s);
+if(surah!==null){
+const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.className='card';audio.setAttribute('aria-label','تلاوة سورة '+Q[surah][0]);
+const available=!selected.surahs||selected.surahs.split(',').includes(String(surah+1));
+if(available){audio.src=selected.server+String(surah+1).padStart(3,'0')+'.mp3';app.append(audio)}
+else el('p','','لا تتوفر تلاوة هذه السورة للقارئ المحدد.')
+}
+}
 function draw(){
 const today=new Date().toDateString();if(day!==today){day=today;const s=get('counts',{});counts=s.day===today?s.c:{}}
 app.textContent='';nav.textContent='';
@@ -83,7 +113,7 @@ const card=el('button','card'+(c>=n?' done':''),null,()=>{if(c<n){counts[k]=c+1;
 card.innerHTML='<div class="q"></div><div class="n"></div>';card.firstChild.textContent=text;card.lastChild.textContent=c>=n?'تم ✓':c+' / '+n});
 el('button','card','إعادة العدّ',()=>{counts={};set('counts',{day,c:{}});draw()})}
 else if(tab===1){
-if(sura!==null){const[name,v]=Q[sura];el('h1','','سورة '+name);
+if(sura!==null){const[name,v]=Q[sura];el('h1','','سورة '+name);reciterControls(sura);
 const box=el('div','card q');if(sura!==0&&sura!==8)box.append(b,document.createElement('br'));
 const mark=get('mark',null);
 v.forEach((t,i)=>{const x=document.createElement('span');x.textContent=t+' ﴿'+(i+1).toLocaleString('ar-EG')+'﴾ ';x.style.cursor='pointer';
@@ -91,7 +121,7 @@ if(mark&&mark.s===sura&&mark.i===i){x.id='mark';x.style.color='var(--gold)'}
 x.onclick=()=>{set('mark',{s:sura,i});const y=scrollY;draw();scrollTo(0,y)};box.append(x)});
 el('p','','اضغط على الآية لحفظ موضع قراءتك.');
 el('button','card','رجوع للسور',()=>{sura=null;draw();scrollTo(0,0)})}
-else{el('h1','','القرآن الكريم');const mark=get('mark',null);
+else{el('h1','','القرآن الكريم');reciterControls(null);const mark=get('mark',null);
 if(mark)el('button','card on','متابعة القراءة: '+Q[mark.s][0]+'، آية '+(mark.i+1),()=>{sura=mark.s;draw();document.getElementById('mark')?.scrollIntoView({block:'center'})});Q.forEach(([name,v],i)=>el('button','card',(i+1)+'. '+name+' ('+v.length+' آية)',()=>{sura=i;draw();scrollTo(0,0)}))}}
 else if(tab===3){
 const names=['سبحان الله','الحمد لله','لا إله إلا الله','الله أكبر','أستغفر الله','اللهم صل على محمد'];
@@ -115,14 +145,17 @@ el('h1','','أدعية من القرآن');
 else{
 el('h1','','أوقات الصلاة');
 const s=el('select');s.setAttribute('aria-label','المدينة');cities.forEach((c,i)=>s.add(new Option(c[0],i,false,i===city)));s.onchange=()=>{city=+s.value;set('city',city);draw();schedule()};
+el('button','card'+(autoAdhan?' on':''),autoAdhan?'الأذان التلقائي: مفعّل':'الأذان التلقائي: متوقف',()=>{autoAdhan=!autoAdhan;set('autoAdhan',autoAdhan);draw()});
+el('p','','يعمل تشغيل الأذان تلقائيًا عندما يكون التطبيق مفتوحًا؛ قد يمنع المتصفح التشغيل حتى تسمح به.');
+adhanAudio.controls=true;adhanAudio.setAttribute('aria-label','تشغيل صوت الأذان');app.append(adhanAudio);
 const t=times(cities[city]),nx=t.list.findIndex((x,i)=>i!==1&&x[1]>t.now);
 t.list.forEach((x,i)=>{const r=el('div','row'+(i===(nx<0?0:nx)?' next':''));r.innerHTML='<span></span><span></span>';r.firstChild.textContent=x[0];r.lastChild.textContent=fmt(x[1])});
 el('p','','أوقات محسوبة فلكياً وقد تختلف دقائق عن تقويم بلدك، فاعتمد الأذان المحلي.')}
 }
 draw();
 const bar=document.createElement('button');bar.className='card on';bar.setAttribute('role','alert');bar.style.cssText='position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto;z-index:20;display:none';bar.onclick=()=>bar.style.display='none';document.body.append(bar);
-let told='';
-function check(){const t=times(cities[city]),m=Math.round(t.now*60);t.list.forEach(([name,h],i)=>{const key=new Date().toDateString()+city+name;if(i===1||told===key||m!==Math.round(fix24(h)*60)%1440)return;told=key;bar.textContent='حان وقت صلاة '+name+(i===0?' — لا تنس أذكار الصباح':i===3?' — لا تنس أذكار المساء':'');bar.style.display='block';try{navigator.vibrate(400)}catch(e){}})}
+let told=get('lastPrayerAlert','');
+function check(){const t=times(cities[city]),m=Math.round(t.now*60);t.list.forEach(([name,h],i)=>{const key=new Date().toDateString()+city+name;if(i===1||told===key||m!==Math.round(fix24(h)*60)%1440)return;told=key;set('lastPrayerAlert',key);bar.textContent='حان وقت صلاة '+name+(i===0?' — لا تنس أذكار الصباح':i===3?' — لا تنس أذكار المساء':'');bar.style.display='block';bar.onclick=()=>bar.style.display='none';if(autoAdhan){adhanAudio.currentTime=0;adhanAudio.play().catch(e=>{console.warn('تعذر تشغيل الأذان تلقائيًا',e);bar.textContent+=' — اضغط هنا للتشغيل';bar.onclick=()=>adhanAudio.play().then(()=>bar.style.display='none').catch(err=>console.error('تعذر تشغيل الأذان',err))})}try{navigator.vibrate(400)}catch(e){}})}
 check();setInterval(check,20000);
 async function schedule(){const N=window.Capacitor?.Plugins?.LocalNotifications;if(!N)return;
 try{if((await N.requestPermissions()).display!=='granted')return;
