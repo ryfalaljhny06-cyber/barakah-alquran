@@ -28,7 +28,8 @@ h1{color:var(--gold);margin:4px 0 16px;font-size:1.65rem;font-weight:700}
 .brand-title{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:1.65rem;letter-spacing:.02em;text-shadow:0 2px 18px rgba(233,194,125,.16)}
 .card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;color:inherit;font:inherit;text-align:center;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .q{font-family:'Amiri Quran',serif;font-size:1.4rem;line-height:2.4;color:#f7f0e2}
-.quran-text{position:relative;left:50%;transform:translateX(-50%);width:94vw;max-width:860px}
+main.quran-wide{max-width:none}
+.quran-text{width:94vw;max-width:none;margin-inline:auto}
 button{font-family:inherit;cursor:pointer}
 button:active{transform:scale(.975)}
 .card:active{box-shadow:0 4px 12px rgba(0,0,0,.28);border-color:rgba(233,194,125,.58)}
@@ -131,6 +132,7 @@ else el('p','','لا تتوفر تلاوة هذه السورة للقارئ ال
 function draw(){
 const today=new Date().toDateString();if(day!==today){day=today;const s=get('counts',{});counts=s.day===today?s.c:{}}
 app.textContent='';nav.textContent='';
+app.classList.toggle('quran-wide',tab===1&&sura!==null);
 const navIcons=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="5"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5c2.7-.8 5-.3 7 1.2v14c-2-1.5-4.3-2-7-1.2zM19 4.5c-2.7-.8-5-.3-7 1.2v14c2-1.5 4.3-2 7-1.2z"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2M4 4l2 2m12 12 2 2"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 6v12M6 12h12"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>'];
 ['الأذكار','القرآن','الصلاة','التسبيح','المزيد'].forEach((t,i)=>{const x=document.createElement('button');x.setAttribute('aria-label',t);x.innerHTML=navIcons[i]+'<span>'+t+'</span>';if(i===tab)x.className='on';x.onclick=()=>{tab=i;sura=null;draw();scrollTo(0,0)};nav.append(x)});
 if(tab===0){
