@@ -1,10 +1,16 @@
-const CACHE_NAME = 'barakah-quran-v2';
+const CACHE_NAME = 'barakah-quran-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-120.png',
+  './icon-152.png',
+  './icon-167.png',
+  './icon-180.png',
+  './icon-32.png',
+  './icon.svg'
 ];
 
 self.addEventListener('install', event => {
