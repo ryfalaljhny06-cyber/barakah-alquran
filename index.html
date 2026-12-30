@@ -28,6 +28,7 @@ h1{color:var(--gold);margin:4px 0 16px;font-size:1.65rem;font-weight:700}
 .brand-title{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:1.65rem;letter-spacing:.02em;text-shadow:0 2px 18px rgba(233,194,125,.16)}
 .card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;color:inherit;font:inherit;text-align:center;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .q{font-family:'Amiri Quran',serif;font-size:1.4rem;line-height:2.4;color:#f7f0e2}
+.quran-text{position:relative;left:50%;transform:translateX(-50%);width:94vw;max-width:860px}
 button{font-family:inherit;cursor:pointer}
 button:active{transform:scale(.975)}
 .card:active{box-shadow:0 4px 12px rgba(0,0,0,.28);border-color:rgba(233,194,125,.58)}
@@ -141,7 +142,7 @@ card.innerHTML='<div class="q"></div><div class="n"></div>';card.firstChild.text
 el('button','card','إعادة العدّ',()=>{counts={};set('counts',{day,c:{}});draw()})}
 else if(tab===1){
 if(sura!==null){const[name,v]=Q[sura];el('h1','','سورة '+name);reciterControls(sura);
-const box=el('div','card q');if(sura!==0&&sura!==8)box.append(b,document.createElement('br'));
+const box=el('div','card q quran-text');if(sura!==0&&sura!==8)box.append(b,document.createElement('br'));
 const mark=get('mark',null);
 v.forEach((t,i)=>{const x=document.createElement('span');x.textContent=t+' ﴿'+(i+1).toLocaleString('ar-EG')+'﴾ ';x.style.cursor='pointer';
 if(mark&&mark.s===sura&&mark.i===i){x.id='mark';x.style.color='var(--gold)'}
